@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4D9F46B5-2A3A-4BFC-B764-6EF2F1F18D70}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>etw</RootNamespace>
+    <AssemblyName>etw</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Reference Include="Microsoft.Diagnostics.FastSerialization, Version=3.1.29.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\Microsoft.Diagnostics.FastSerialization.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.NETCore.Client, Version=0.2.10.10501, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\Microsoft.Diagnostics.NETCore.Client.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.Tracing.TraceEvent, Version=3.1.29.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\Microsoft.Diagnostics.Tracing.TraceEvent.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Registry, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\Microsoft.Win32.Registry.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Collections.Immutable, Version=10.0.0.2, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\System.Collections.Immutable.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\System.Memory.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Reflection.Metadata, Version=9.0.0.8, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\System.Reflection.Metadata.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Reflection.TypeExtensions, Version=4.1.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\System.Reflection.TypeExtensions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation">
+      <HintPath>Libs\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=9.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\System.Text.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Core\EtwWrapper.cs" />
+    <Compile Include="Examples\ApiCallExample.cs" />
+    <Compile Include="Examples\FileExample.cs" />
+    <Compile Include="Examples\ImageLoadExample.cs" />
+    <Compile Include="Examples\NetworkExample.cs" />
+    <Compile Include="Examples\ProcessExample.cs" />
+    <Compile Include="Examples\RegistryExample.cs" />
+    <Compile Include="Examples\ThreadExample.cs" />
+    <Compile Include="Monitor\ApiCallMonitor.cs" />
+    <Compile Include="Monitor\FileMonitor.cs" />
+    <Compile Include="Monitor\ImageLoadMonitor.cs" />
+    <Compile Include="Monitor\NetworkMonitor.cs" />
+    <Compile Include="Monitor\ProcessMonitor.cs" />
+    <Compile Include="Monitor\RegistryMonitor.cs" />
+    <Compile Include="Monitor\ThreadMonitor.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Libs\Microsoft.Diagnostics.FastSerialization.dll" />
+    <Content Include="Libs\Microsoft.Diagnostics.NETCore.Client.dll" />
+    <Content Include="Libs\Microsoft.Diagnostics.Tracing.TraceEvent.dll" />
+    <Content Include="Libs\Microsoft.Win32.Registry.dll" />
+    <Content Include="Libs\System.Collections.Immutable.dll" />
+    <Content Include="Libs\System.Memory.dll" />
+    <Content Include="Libs\System.Reflection.Metadata.dll" />
+    <Content Include="Libs\System.Reflection.TypeExtensions.dll" />
+    <Content Include="Libs\System.Runtime.CompilerServices.Unsafe.dll" />
+    <Content Include="Libs\System.Text.Json.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <Content Include="Libs\amd64\**\*.*">
+      <Link>amd64\%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Libs\x86\**\*.*">
+      <Link>x86\%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Libs\arm64\**\*.*">
+      <Link>arm64\%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="amd64\" />
+    <Folder Include="arm64\" />
+    <Folder Include="x86\" />
+  </ItemGroup>
+  <Target Name="SelectiveCleanup" AfterTargets="AfterBuild" Condition="'$(SolutionName)' == 'etw'">
+    <ItemGroup>
+      <FilesToKeep Include="$(OutputPath)$(AssemblyName).exe" />
+      <FilesToKeep Include="$(OutputPath)$(AssemblyName).dll" />
+      <FilesToKeep Include="$(OutputPath)$(AssemblyName).exe.config" />
+      <FilesToKeep Include="$(OutputPath)$(AssemblyName).pdb" />
+      <FilesToKeep Include="$(OutputPath)app.manifest" />
+      <FilesToKeep Include="$(OutputPath)Microsoft.Diagnostics.FastSerialization.dll" />
+      <FilesToKeep Include="$(OutputPath)Microsoft.Diagnostics.NETCore.Client.dll" />
+      <FilesToKeep Include="$(OutputPath)Microsoft.Diagnostics.Tracing.TraceEvent.dll" />
+      <FilesToKeep Include="$(OutputPath)Microsoft.Win32.Registry.dll" />
+      <FilesToKeep Include="$(OutputPath)System.Collections.Immutable.dll" />
+      <FilesToKeep Include="$(OutputPath)System.Memory.dll" />
+      <FilesToKeep Include="$(OutputPath)System.Reflection.Metadata.dll" />
+      <FilesToKeep Include="$(OutputPath)System.Reflection.TypeExtensions.dll" />
+      <FilesToKeep Include="$(OutputPath)System.Runtime.CompilerServices.Unsafe.dll" />
+      <FilesToKeep Include="$(OutputPath)System.Runtime.InteropServices.RuntimeInformation.dll" />
+      <FilesToKeep Include="$(OutputPath)System.Text.Json.dll" />
+      <FilesToKeep Include="$(OutputPath)amd64\**\*.*" />
+      <FilesToKeep Include="$(OutputPath)x86\**\*.*" />
+      <FilesToKeep Include="$(OutputPath)arm64\**\*.*" />
+    </ItemGroup>
+    <ItemGroup>
+      <AllFiles Include="$(OutputPath)**\*.*" />
+      <FilesToDelete Include="@(AllFiles)" Exclude="@(FilesToKeep)" />
+    </ItemGroup>
+    <Delete Files="@(FilesToDelete)" ContinueOnError="true" />
+  </Target>
+</Project>
